@@ -1,28 +1,22 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class NotebookCloseInput : MonoBehaviour
 {
-    public NotebookUIController uiController;
-    public InputActionReference closeAction;
+    [Header("References")]
+    [SerializeField] private NotebookUIController uiController;
 
-    private void OnEnable()
-    {
-        if (closeAction != null)
-            closeAction.action.Enable();
-    }
-
-    private void OnDisable()
-    {
-        if (closeAction != null)
-            closeAction.action.Disable();
-    }
+    [Header("Keyboard Input")]
+    [SerializeField] private KeyCode closeKey = KeyCode.Escape;
 
     private void Update()
     {
-        if (uiController == null || closeAction == null) return;
+        if (uiController == null)
+            return;
 
-        if (uiController.IsOpen() && closeAction.action.WasPressedThisFrame())
+        if (!uiController.IsOpen())
+            return;
+
+        if (Input.GetKeyDown(closeKey))
         {
             uiController.CloseNotebook();
         }
