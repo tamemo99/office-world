@@ -24,18 +24,34 @@ public class NotebookInteractable : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (!other.CompareTag("Player"))
-            return;
-
-        playerInRange = true;
+        if (other.CompareTag("Player") || other.transform.root.CompareTag("Player"))
+        {
+            playerInRange = true;
+        }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (!other.CompareTag("Player"))
-            return;
+        if (other.CompareTag("Player") || other.transform.root.CompareTag("Player"))
+        {
+            playerInRange = false;
+        }
+    }
 
-        playerInRange = false;
+    public bool IsPlayerInRange()
+    {
+        return playerInRange;
+    }
+
+    public void TryOpenNotebook()
+    {
+        if (uiController == null || notebookData == null)
+        {
+            Debug.LogWarning("NotebookInteractable: Missing UI controller or notebook data.");
+            return;
+        }
+
+        uiController.OpenNotebook(notebookData);
     }
 
     public void ToggleNotebook()
